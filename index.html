@@ -1,0 +1,1459 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>SmartTraffic | Plan técnico para revisión</title>
+<style>
+:root{--ink:#142f2b;--muted:#45605b;--green:#176450;--paper:#f4f6ef;--surface:#fff;--line:#c6d5c8;--lime:#d8efaa;--map:#dce8d5;--night:#15332e;--red:#912f24;--outer:clamp(1rem,4.6vw,4rem)}
+*{box-sizing:border-box}html{scroll-padding-top:1.4rem}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.62 'Segoe UI',system-ui,sans-serif}a{color:#075842;text-underline-offset:.2em}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:3px solid #aa4e15;outline-offset:3px}[hidden]{display:none!important}
+.skip{position:absolute;top:.5rem;left:.5rem;transform:translateY(-150%);padding:.6rem;background:white;z-index:3}.skip:focus{transform:none}
+.hero{background:var(--night);color:#f5f8ef;padding:0 var(--outer) 3.4rem}.hero-inner,.layout,.footer-inner{max-width:1370px;margin:auto}.mast{display:flex;align-items:center;justify-content:space-between;gap:.8rem;border-bottom:1px solid #58786a;padding:1rem 0}.brand{font-size:1.15rem;font-weight:750;letter-spacing:-.035em}.review{font-size:.85rem;color:#d8efaa}.hero-copy{padding-top:2.5rem}.hero-copy p{max-width:65ch;color:#dae7d9;font-size:clamp(1rem,1.7vw,1.2rem)}h1,h2{line-height:1.06;letter-spacing:-.043em;margin:0 0 .62em}h1{font-size:clamp(2.6rem,7vw,5.7rem);max-width:13ch;font-weight:760}h2{font-size:clamp(1.85rem,4vw,3.15rem)}h3{line-height:1.24;margin:1.5rem 0 .55rem;font-size:1.23rem;letter-spacing:-.025em}p{margin:.65rem 0 1rem}ul,ol{margin:.55rem 0 1.1rem;padding-inline-start:1.45rem}li+li{margin-top:.35rem}.action{display:inline-flex;align-items:center;min-height:44px;padding:.58rem .95rem;border:1px solid var(--green);border-radius:.38rem;background:var(--green);color:white;text-decoration:none;font-weight:650;line-height:1.2}.hero .action{background:var(--lime);color:var(--night);border-color:var(--lime);margin-top:.45rem}.hero .action:hover{background:white}.layout{display:grid;grid-template-columns:minmax(145px,202px) minmax(0,1fr);gap:clamp(1.8rem,4.5vw,4.5rem);padding:2.7rem var(--outer) 4rem}.toc{align-self:start;position:sticky;top:1.2rem}.toc strong{display:block;margin-bottom:.5rem}.toc a{display:block;color:var(--muted);text-decoration:none;padding:.44rem 0;border-bottom:1px solid var(--line);line-height:1.28;font-size:.92rem}.toc a:hover{color:var(--green);text-decoration:underline}main>section{padding-block:2.1rem;border-top:1px solid var(--line)}main>section:first-child{padding-top:0;border:0}.lede,.prose{max-width:80ch}.lede{font-size:1.08rem;color:var(--muted)}.note{border-left:4px solid var(--green);padding:.7rem 1rem;background:#e6eddf;margin:1.1rem 0}.note p{margin:0}.caption,.muted,small{color:var(--muted)}.table-wrap{overflow-x:auto;margin:1rem 0}table{border-collapse:collapse;width:100%;line-height:1.42}caption{text-align:left;font-weight:700;margin-bottom:.45rem}th,td{text-align:left;vertical-align:top;padding:.7rem .72rem;border-bottom:1px solid var(--line)}thead th{background:#e4edde;font-weight:700}tbody th{font-weight:650;min-width:112px}tbody tr:nth-child(even){background:#edf2e9}code,kbd,pre{font-family:Consolas,'Courier New',monospace}code,kbd{background:#e7eee2;border-radius:.2rem;padding:.1em .27em;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#e4edde;padding:1rem;margin:1rem 0;line-height:1.45}.split{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}.split>div{min-width:0}.path-flow{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin:1rem 0}.path-flow span:not(.arrow){background:#e2ecdc;padding:.42rem .65rem;border:1px solid var(--line);border-radius:.25rem;font-weight:650}.arrow{color:var(--green)}
+.workbench {
+  margin-top: 1.2rem;
+  border: 1px solid #a1b9a7;
+  border-radius: .72rem;
+  overflow: hidden;
+  background: var(--surface);
+}
+.scenario-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .6rem;
+  padding: .85rem 1rem;
+  background: #e8efdf;
+}
+.scenario-bar label { flex: 1 1 13rem; }
+.scenario-bar label span, .panel label:not(.check) {
+  display: block;
+  margin-bottom: .22rem;
+  font-weight: 650;
+  font-size: .87rem;
+}
+.scenario-bar select, .panel input:not([type=checkbox]), .panel select {
+  width: 100%;
+  min-height: 44px;
+  padding: .42rem .55rem;
+  border: 1px solid #789887;
+  border-radius: .28rem;
+  background: white;
+  color: var(--ink);
+}
+.scenario-note {
+  padding: .55rem 1rem;
+  margin: 0;
+  background: #f5f8ef;
+  border-top: 1px solid #d8e4d5;
+  color: var(--muted);
+  font-size: .89rem;
+}
+.roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .28rem;
+  padding: .55rem .7rem;
+  background: var(--night);
+}
+.roles button {
+  padding: .45rem .62rem;
+  min-height: 44px;
+  border: 1px solid transparent;
+  border-radius: .28rem;
+  background: transparent;
+  color: #edf4ea;
+  font-size: .91rem;
+}
+.roles button:hover { border-color: #b8cfbf; }
+.roles button[aria-pressed=true] { background: var(--lime); color: var(--night); font-weight: 750; }
+.demo-layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(250px,.45fr); }
+.stage { min-width: 0; background: #dce8d5; border-right: 1px solid var(--line); }
+.stage-bar, .stage-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .4rem;
+  padding: .58rem .72rem;
+  background: #e8f0e0;
+}
+.stage-bar strong { font-size: .91rem; }
+.stage-bar small { display: block; font-variant-numeric: tabular-nums; }
+.stage-foot { justify-content: flex-start; font-size: .79rem; gap: .32rem .84rem; }
+.stage-foot span::before {
+  content: '';
+  display: inline-block;
+  width: .56rem;
+  height: .56rem;
+  margin-right: .32rem;
+  border-radius: .1rem;
+  background: var(--key);
+}
+.view-switch, .controls { display: flex; flex-wrap: wrap; gap: .35rem; }
+.view-switch button, .controls button, .secondary {
+  min-height: 44px;
+  padding: .43rem .6rem;
+  border: 1px solid #789887;
+  border-radius: .3rem;
+  background: #f5f8f1;
+  color: var(--ink);
+  line-height: 1.25;
+  font-size: .88rem;
+  touch-action: manipulation;
+}
+.view-switch button[aria-pressed=true], .controls button[aria-pressed=true] {
+  background: var(--night);
+  color: white;
+}
+.view-switch button:not([aria-pressed=true]):hover, .controls button:not([aria-pressed=true]):hover, .secondary:hover {
+  border-color: var(--green);
+  background: #e4efdb;
+}
+.workbench .action { font-size: .89rem; }
+.workbench .action:hover { background: #0f503f; }
+.workbench :focus-visible { outline-offset: 2px; }
+.roles :focus-visible { outline-color: #f5c179; }
+.control-pad button { min-width: 3.05rem; touch-action: none; }
+#world { display: block; width: 100%; aspect-ratio: 820/510; background: #dce8d5; }
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  margin: 0;
+  background: #f3f7ed;
+  border-block: 1px solid var(--line);
+}
+.metrics div { padding: .52rem .55rem; text-align: center; }
+.metrics div + div { border-left: 1px solid var(--line); }
+.metrics dt { color: var(--muted); font-size: .74rem; line-height: 1.24; }
+.metrics dd { margin: 0; font-size: 1.31rem; font-weight: 750; line-height: 1.14; font-variant-numeric: tabular-nums; }
+.panel { padding: .82rem .92rem 1rem; min-width: 0; }
+.panel h3 { margin: .16rem 0 .52rem; }
+.panel p { font-size: .9rem; margin: .45rem 0 .65rem; }
+.panel label:not(.check) { margin-top: .52rem; }
+.check { display: flex; align-items: center; gap: .5rem; min-height: 40px; font-size: .88rem; }
+.check input { width: 1.12em; height: 1.12em; accent-color: var(--green); flex: 0 0 auto; }
+.controls { margin: .5rem 0; }
+.readout { background: #edf3e7; padding: .56rem .63rem; border-radius: .26rem; font-variant-numeric: tabular-nums; }
+.panel .evidence { border-left: 3px solid #a54334; padding-left: .62rem; font-size: .84rem; overflow-wrap: anywhere; }
+.phase-list { margin: .5rem 0; }
+.phase-list div { display: flex; align-items: center; justify-content: space-between; gap: .45rem; border-bottom: 1px solid var(--line); padding: .45rem 0; font-size: .86rem; }
+.phase-list dd { margin: 0; }
+.phase-chip { display: inline-flex; align-items: center; gap: .31rem; font-weight: 700; }
+.phase-chip::before { display: inline-block; content: ''; width: .62rem; height: .62rem; border-radius: 50%; background: var(--light,#6d7a72); }
+.phase-chip[data-light=verde] { --light:#17734e; }
+.phase-chip[data-light=amarillo] { --light:#ac680d; }
+.phase-chip[data-light=rojo] { --light:#ad3d30; }
+.mini-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .45rem; }
+.demo-bottom { border-top: 1px solid var(--line); padding: .65rem 1rem .8rem; background: white; }
+.demo-bottom p { margin: 0; font-size: .89rem; }
+.demo-bottom .caption { margin-top: .18rem; font-size: .8rem; }
+.demo-bottom details { margin: .48rem 0 0; }
+.demo-bottom ol { padding: 0; margin: .32rem 0 0; list-style: none; font-size: .81rem; color: var(--muted); }
+.demo-bottom li { display: flex; align-items: baseline; gap: .6rem; margin: .22rem 0 0; border-top: 1px solid #e0e9dc; padding-top: .25rem; }
+.demo-bottom time { font: .78rem Consolas,'Courier New',monospace; color: #356351; }
+.foot { padding: 1rem var(--outer) 2rem; background: var(--night); color: #e2eee0; }
+.foot a { color: var(--lime); }
+details { margin: .8rem 0; }
+summary { cursor: pointer; font-weight: 650; }
+summary::marker { color: var(--green); }
+@media (max-width: 980px) {
+  .demo-layout { grid-template-columns: 1fr; }
+  .stage { border-right: 0; border-bottom: 1px solid var(--line); }
+}
+@media (max-width: 450px) {
+  .stage-bar, .stage-foot, .scenario-bar, .panel, .demo-bottom { padding-inline: .62rem; }
+  .roles { padding-inline: .41rem; }
+  .roles button { font-size: .83rem; padding-inline: .49rem; }
+  .metrics dt { font-size: .68rem; }
+}
+@media(max-width:710px){.layout{display:block;padding-top:1.3rem}.toc{position:static;display:flex;flex-wrap:wrap;column-gap:.85rem;row-gap:.3rem;margin-bottom:1.5rem}.toc strong{width:100%;margin:0}.toc a{padding:.25rem 0}.hero{padding-bottom:2.15rem}.hero-copy{padding-top:1.75rem}.split{grid-template-columns:1fr;gap:0}th,td{padding:.56rem}.wide{min-width:560px}}
+@media print{body{background:#fff;color:#000;font-size:10pt}.hero,.foot{background:white;color:#000;padding:.3rem 0}.hero-copy p,.hero .review,.foot a{color:#000}.layout{display:block;padding:0}.toc,.hero .action,.roles,.controls,.demo-bottom button,.view-switch,.scenario-bar{display:none}main>section{padding-block:13pt}h2,h3{break-after:avoid}tr{break-inside:avoid}.workbench{break-inside:avoid}a{color:#000}.wide{min-width:0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Ir al contenido</a>
+<header class="hero" id="inicio"><div class="hero-inner">
+  <div class="mast"><span class="brand">SmartTraffic</span><span class="review">Plan para aprobación · 2 de diciembre de 2026</span></div>
+  <div class="hero-copy"><h1>Un mundo, cinco aplicaciones</h1>
+    <p>Plan técnico para evolucionar el mapa de SmartTraffic hacia un sistema de simulación, edición y control del tránsito. Los cinco equipos operarán sus propias aplicaciones Windows sobre un estado compartido, primero por localhost y después por red local.</p>
+    <a class="action" href="#demostracion">Abrir la demostración</a>
+  </div>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="Contenido del plan">
+  <strong>Contenido</strong><a href="#alcance">Alcance y punto de partida</a><a href="#demostracion">Simulación interactiva</a><a href="#arquitectura">Arquitectura y permisos</a><a href="#distribucion">Distribución y red</a><a href="#mundo">Mapa y modelo de datos</a><a href="#contratos">API y sincronización</a><a href="#reglas">Reglas de simulación</a><a href="#fases">Fases y dependencias</a><a href="#aceptacion">Pruebas de aceptación</a><a href="#aprobacion">Decisiones para aprobar</a>
+</nav>
+<main id="contenido">
+<section id="alcance">
+  <h2>Alcance y punto de partida</h2>
+  <p class="lede">La primera versión integrada incluye edición del mapa, semáforos operativos, flota autónoma y WASD, detección de infracciones y gestión de vías. El piloto de Madrid permite validar esos flujos antes de extenderlos al territorio completo.</p>
+  <div class="split"><div><h3>Recursos que se conservan</h3><ul><li>El mundo de Blender y su GLB, el plano, los JSON territoriales y los visores 2D/3D.</li><li>Los dos catálogos de Blender y sus GLB. Hay 22 entradas de vehículos y 39 piezas viales, con 10 modelos de semáforo y 24 lentes independientes.</li><li>Barcelona, Madrid, Manhattan, carreteras interurbanas, túneles, puentes, campus, estadios, montañas, lago y todos sus accesos.</li></ul></div>
+  <div><h3>Trabajo de adaptación</h3><ul><li>El grafo actual conecta 655 nodos mediante 1 183 tramos. Hay que derivar carriles dirigidos, giros, prioridades, líneas de detención y reglas de retorno.</li><li>Las mallas fusionadas por tesela requieren separar las piezas editables para poder reemplazarlas en 3D sin dejar su geometría anterior.</li><li>Los circuitos históricos de la demostración sirven como casos de importación y regresión. El motor central calculará la circulación nueva.</li></ul></div></div>
+  <div class="note"><p><strong>Límite de esta entrega.</strong> Este documento y su demostración se presentan para revisión. El desarrollo de las cinco aplicaciones, el servidor y los paquetes de distribución empieza después de la aprobación.</p></div>
+</section>
+<section id="demostracion">
+  <h2>Simulación interactiva</h2>
+  <p class="lede">Prueba cómo se coordinan los cinco sistemas en un sector esquemático de Madrid. Los vehículos circulan sobre una red de carriles y cada panel opera sobre el mismo mapa, los mismos semáforos y el mismo registro de alertas.</p>
+  <div class="workbench" id="demo">
+    <div class="scenario-bar">
+      <label for="scenario"><span>Escenario</span><select id="scenario">
+        <option value="libre">Exploración libre</option>
+        <option value="cola">Hora punta y semáforos</option>
+        <option value="rojo">Cruce en rojo</option>
+        <option value="velocidad">Exceso de velocidad</option>
+        <option value="contramano">Sentido contrario</option>
+        <option value="zona">Ingreso a zona restringida</option>
+        <option value="desvio">Cierre y desvío</option>
+        <option value="accidente">Accidente y respuesta</option>
+      </select></label>
+      <button class="action" id="start-scenario" type="button">Iniciar escenario</button>
+      <button class="secondary" id="reset" type="button">Restablecer</button>
+    </div>
+    <p id="scenario-note" class="scenario-note">Publica un cambio o explora los demás paneles. Para observar un caso reproducible, elige un escenario e inícialo.</p>
+    <div class="roles" role="group" aria-label="Aplicaciones de la demostración">
+      <button type="button" data-panel="catastro" aria-pressed="true" aria-controls="panel-catastro">Catastro</button>
+      <button type="button" data-panel="semaforos" aria-pressed="false" aria-controls="panel-semaforos">Semáforos</button>
+      <button type="button" data-panel="vehiculos" aria-pressed="false" aria-controls="panel-vehiculos">Vehículos</button>
+      <button type="button" data-panel="vigilancia" aria-pressed="false" aria-controls="panel-vigilancia">Vigilancia</button>
+      <button type="button" data-panel="centro" aria-pressed="false" aria-controls="panel-centro">Centro de Control</button>
+    </div>
+    <div class="demo-layout">
+      <div class="stage">
+        <div class="stage-bar">
+          <div><strong id="world-revision">Sector de Madrid · Revisión 1</strong><small id="sim-time">Tiempo simulado 00:00</small></div>
+          <div class="view-switch" role="group" aria-label="Vista y reproducción">
+            <button type="button" data-view="plan" aria-pressed="true">2D</button>
+            <button type="button" data-view="iso" aria-pressed="false">Isométrica</button>
+            <button type="button" id="pause">Pausar</button>
+          </div>
+        </div>
+        <canvas id="world" width="820" height="510" role="img" aria-label="Mapa de la simulación. Hay un resumen de su estado bajo el mapa.">Mapa del sector piloto de la demostración de SmartTraffic.</canvas>
+        <dl class="metrics" aria-label="Indicadores de la simulación">
+          <div><dt>Vehículos</dt><dd id="metric-fleet">0</dd></div>
+          <div><dt>En cola</dt><dd id="metric-queue">0</dd></div>
+          <div><dt>Alertas abiertas</dt><dd id="metric-alerts">0</dd></div>
+          <div><dt>Rutas desviadas</dt><dd id="metric-detours">0</dd></div>
+        </dl>
+        <div class="stage-foot" aria-label="Leyenda"><span style="--key:#12695a">Vehículo</span><span style="--key:#4269a3">Cobertura</span><span style="--key:#aa4033">Cierre o alerta</span><span style="--key:#8a570d">Ruta desviada</span></div>
+      </div>
+      <div class="panel">
+        <div id="panel-catastro">
+          <h3>Editar la avenida</h3>
+          <form id="map-form">
+            <label for="road-name">Nombre de la vía</label>
+            <input id="road-name" type="text" maxlength="32" required value="Avenida del Retiro">
+            <label for="speed-limit">Límite de velocidad</label>
+            <select id="speed-limit"><option value="30">30 km/h</option><option value="40">40 km/h</option><option value="50">50 km/h</option><option value="60">60 km/h</option></select>
+            <label class="check"><input id="park-draft" type="checkbox"> Incluir el parque del sector</label>
+            <button class="action" type="submit">Publicar cambios</button>
+          </form>
+          <p id="catastro-status" class="muted">Revisión 1 publicada.</p>
+        </div>
+        <div id="panel-semaforos" hidden>
+          <h3>Control del cruce</h3>
+          <p id="signal-status" class="readout"></p>
+          <dl class="phase-list"><div><dt>Este–oeste</dt><dd class="phase-chip" id="phase-ew"></dd></div><div><dt>Norte–sur</dt><dd class="phase-chip" id="phase-ns"></dd></div></dl>
+          <form id="cycle-form">
+            <div class="mini-grid"><div><label for="green-ew">Verde E–O (s)</label><input id="green-ew" type="number" min="4" max="16" value="8" required></div><div><label for="green-ns">Verde N–S (s)</label><input id="green-ns" type="number" min="4" max="16" value="6" required></div></div>
+            <div class="controls"><button type="submit" id="set-auto">Aplicar ciclo</button><button id="force-ew" type="button">Verde E–O</button><button id="force-ns" type="button">Verde N–S</button><button id="force-stop" type="button">Todo en rojo</button></div>
+          </form>
+          <div class="controls"><button id="toggle-signal" type="button">Desactivar</button><button id="toggle-visibility" type="button">Ocultar</button></div>
+        </div>
+        <div id="panel-vehiculos" hidden>
+          <h3>Flota del sector</h3>
+          <label for="vehicle-select">Vehículo</label><select id="vehicle-select"></select>
+          <p id="vehicle-status" class="readout"></p>
+          <div class="controls"><button id="drive" type="button">Tomar control WASD</button><button id="auto-drive" type="button">Volver a ruta</button></div>
+          <div class="controls control-pad" role="group" aria-label="Mandos de conducción"><button type="button" data-key="w" aria-label="W, acelerar">W ↑</button><button type="button" data-key="a" aria-label="A, girar a la izquierda">A ↶</button><button type="button" data-key="s" aria-label="S, frenar">S ■</button><button type="button" data-key="d" aria-label="D, girar a la derecha">D ↷</button></div>
+          <p id="vehicle-route" class="muted"></p>
+        </div>
+        <div id="panel-vigilancia" hidden>
+          <h3>Cobertura y detecciones</h3>
+          <label class="check"><input id="sensor" type="checkbox" checked> Sensor S-01 activo</label>
+          <label for="coverage">Cobertura del sensor</label><select id="coverage"><option value="53">53 m · Cruce</option><option value="85">85 m · Cruce y accesos</option></select>
+          <label class="check"><input id="zone" type="checkbox" checked> Vigilar zona restringida Z-01</label>
+          <label for="detection-select">Detección</label><select id="detection-select" disabled><option>Sin registros</option></select>
+          <p id="evidence" class="evidence">Aún no hay detecciones.</p>
+        </div>
+        <div id="panel-centro" hidden>
+          <h3>Vías e incidentes</h3>
+          <p id="closure-status" class="readout"></p>
+          <div class="controls"><button id="toggle-closure" type="button">Cerrar tramo este</button></div>
+          <label for="alert-select">Alerta</label><select id="alert-select" disabled><option>Sin registros</option></select>
+          <p id="alert-detail" class="evidence">Aún no hay alertas.</p>
+          <div class="controls"><button id="ack" type="button">Confirmar</button><button id="dispatch" type="button">Coordinar apoyo</button><button id="resolve" type="button">Resolver</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="demo-bottom">
+      <p id="demo-status" role="status">Sector cargado.</p>
+      <p class="caption" id="world-summary"></p>
+      <details open><summary>Actividad reciente</summary><ol id="event-log" aria-label="Eventos en orden de llegada"></ol></details>
+    </div>
+  </div>
+  <details><summary>Cómo usar la simulación</summary><ol>
+    <li>Elige <strong>Cruce en rojo</strong> e inicia el escenario. Observa cómo se registra el cruce al rebasar la línea de detención. Abre Centro de Control para confirmar la alerta.</li>
+    <li>Prueba <strong>Cierre y desvío</strong>. Sigue la ruta marcada y abre o cierra el tramo desde Centro de Control.</li>
+    <li>En <strong>Exploración libre</strong>, publica un nuevo límite o un parque desde Catastro. Alterna 2D e Isométrica y comprueba la revisión compartida.</li>
+    <li>En Vehículos, toma el control del vehículo seleccionado. Usa <kbd>W</kbd> para acelerar, <kbd>S</kbd> para frenar y <kbd>A</kbd>/<kbd>D</kbd> para girar. Los botones del panel también funcionan con el tacto.</li>
+  </ol><p>Iniciar un escenario carga sus condiciones iniciales y reinicia el registro. <strong>Restablecer</strong> vuelve a la exploración libre.</p></details>
+  <p class="caption">Prototipo ejecutado en el navegador, con mapa esquemático y datos ficticios. El plan define el servidor, la persistencia y la conexión LAN de las cinco aplicaciones definitivas.</p>
+</section>
+<section id="arquitectura">
+  <h2>Arquitectura y permisos</h2>
+  <p class="lede">Cinco aplicaciones arrancan de forma independiente. Un servidor, incluido en la entrega del Centro de Control, decide el estado de la simulación y mantiene una base SQLite local.</p>
+  <div class="path-flow" aria-label="Las cinco aplicaciones se conectan al servidor central, que utiliza SQLite y los recursos del mundo"><span>Cinco paneles</span><span class="arrow" aria-hidden="true">⇄</span><span>REST + WebSocket</span><span class="arrow" aria-hidden="true">⇄</span><span>Servidor y motor</span><span class="arrow" aria-hidden="true">⇄</span><span>SQLite y recursos</span></div>
+  <p class="prose"><strong>Stack acordado.</strong> Node.js 24, Fastify, TypeScript, SQLite, API REST, WebSocket y motor propio. El frontend conserva React, Vite, Canvas 2D y Three.js con React Three Fiber. Un módulo compartido aporta componentes de mapa, coordenadas, cliente de red y tipos. Cada equipo conserva sus pantallas, herramientas y ciclo de desarrollo.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Aplicaciones, puertos y permisos"><table class="wide">
+    <thead><tr><th scope="col">Sistema y puerto local</th><th scope="col">Panel</th><th scope="col">Permisos de escritura</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">Catastro · 5171</th><td>Mapa 2D/3D con herramientas de edición, capas, inspector y revisión de borradores.</td><td>Crear, mover, modificar y eliminar calles, nodos, carriles, intersecciones, cuadras, edificios, parques y emplazamientos de señales y semáforos. Validar y publicar revisiones.</td></tr>
+    <tr><th scope="row">Semáforos · 5172</th><td>Mapa de cruces con cabezales, movimientos y editor de fases.</td><td>Configurar duraciones, grupos y ciclos. Cambiar modo, estado manual, activación y visibilidad operativa.</td></tr>
+    <tr><th scope="row">Vehículos · 5173</th><td>Flota, catálogo, rutas, escenarios y cámara de conducción con velocímetro.</td><td>Generar y retirar vehículos, administrar límite, placas, rutas y perfiles. Reservar control manual y lanzar incidentes simulados.</td></tr>
+    <tr><th scope="row">Vigilancia · 5174</th><td>Mapa de cobertura, configuración de cámaras y bandeja de detecciones.</td><td>Ubicar y parametrizar sensores, zonas y cámaras virtuales. Consultar evidencia y activar reglas de detección.</td></tr>
+    <tr><th scope="row">Centro de Control · 5175</th><td>Mapa operativo, alertas, incidencias, métricas y estado de sistemas.</td><td>Confirmar alertas, coordinar emergencias, gestionar accidentes, cerrar y reabrir vías, crear y retirar desvíos.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="prose">La API comprueba permisos por operación. El plano compartido y los estados operativos pertinentes se leen desde los cinco paneles. Catastro decide dónde existe un semáforo, Semáforos decide cómo funciona y Centro de Control aplica restricciones temporales al tránsito. El motor y los detectores siguen activos si se cierra un panel. La laptop anfitriona debe permanecer encendida para continuar la simulación.</p>
+  <h3>Estructura de desarrollo</h3>
+  <pre aria-label="Estructura del repositorio">apps/
+  catastro/  semaforos/  vehiculos/  vigilancia/  centro-control/
+server/
+  api/  mapa/  simulacion/  semaforos/  vigilancia/  operacion/  persistencia/
+packages/
+  contratos/  coordenadas/  visor-compartido/
+blender/  assets/  data/  scripts/
+iniciar-todo.bat</pre>
+</section>
+<section id="distribucion">
+  <h2>Distribución Windows y red local</h2>
+  <h3>Qué recibe cada equipo</h3>
+  <p class="prose">El empaquetador generará cinco carpetas bajo <code>dist-windows/</code>. Cada una se puede copiar sola a una ruta Windows con espacios. El archivo <code>INICIAR.bat</code> resuelve sus rutas desde <code>%~dp0</code>, inicia el frontend local, espera disponibilidad y abre el navegador. Los puertos de los paneles se pueden cambiar en su configuración local.</p>
+  <div class="split"><div><h3>En las cinco carpetas</h3><ul><li><code>INICIAR.bat</code>, instrucciones de instalación y uso, y ayuda para problemas de conexión o puertos.</li><li>Frontend precompilado, servidor local para servirlo, runtime Node portable para Windows, dependencias de ejecución y sus licencias.</li><li><code>config/config.json</code> editable, valores iniciales, manifiesto de versión y compatibilidad de API.</li></ul></div>
+  <div><h3>Adicional en Centro de Control</h3><ul><li>Servidor central en <code>4100</code>, motor, dependencias completas y migraciones.</li><li>Base SQLite inicial preparada, recursos del mundo y de ambos catálogos, y configuración de arranque. Los datos operativos y las copias de respaldo residen en una subcarpeta de datos.</li><li><code>INICIAR.bat</code> arranca el servidor y el panel. Las actualizaciones conservan la base de trabajo y aplican migraciones comprobadas.</li></ul></div></div>
+  <h3>Construcción automática</h3>
+  <p class="prose">El futuro comando <code>npm run dist:windows</code> compilará los seis componentes ejecutables, incluidos los cinco frontends y el servidor central. Resolverá dependencias con el lockfile, incluirá el runtime Windows seleccionado, copiará únicamente archivos de producción y preparará la semilla SQLite del Centro. Validará manifiestos, esquema, rutas relativas y arranque básico, y emitirá cinco carpetas y, si se habilita la opción, sus ZIP. La construcción puede usar dependencias previamente aprovisionadas. El arranque de una entrega debe funcionar sin npm, Git, Blender, acceso a Internet ni instalación de dependencias. Un runtime Windows x64 es el punto de partida sujeto a confirmar con las laptops.</p>
+  <h3>Conexión local y LAN</h3>
+  <ul>
+    <li><strong>Desarrollo en una laptop.</strong> El script <code>iniciar-todo.bat</code> coordina los puertos <code>5171–5175</code> y <code>4100</code> en <code>127.0.0.1</code>. Cada panel también puede arrancar por separado.</li>
+    <li><strong>Operación en cinco laptops.</strong> Cada panel se sirve en su propia laptop. El servidor central escucha en la interfaz LAN autorizada y recibe las conexiones de las otras cuatro. Su IP se puede reservar en el DHCP. Los recursos se sirven desde el servidor central por la misma red.</li>
+    <li><strong>Pantalla de conexión.</strong> IP o nombre local, puerto, <em>Probar conexión</em> y <em>Guardar</em>. La comprobación verifica salud, versión de API y apertura WebSocket con un tiempo límite. Muestra Conectado, Reconectando, Sin conexión o Versión incompatible, y conserva los valores editables. El lanzador guarda el destino en su carpeta. Una pasarela local del lanzador permite que la app opere en su propio origen y reenvía las solicitudes al servidor configurado.</li>
+    <li><strong>Acceso.</strong> Inicio de sesión local y rol verificado en el servidor. El puerto central se habilita para la red privada. La política de credenciales y cifrado se confirma antes de la prueba entre equipos. El descubrimiento automático es opcional. Toda la operación debe ser posible con Internet desconectado.</li>
+  </ul>
+</section>
+<section id="mundo">
+  <h2>Mapa, coordenadas y modelo de datos</h2>
+  <p class="prose">Se mantiene el sistema métrico local del mapa. X apunta al este, Y al norte y Z hacia arriba. Three.js convierte a <code>[x, z, -y]</code> y el plano 2D proyecta <code>[x, -y]</code>. El rumbo se mide desde +X hacia +Y. Las dos vistas comparten ID y revisión. Puentes y túneles incorporan nivel y rasante para distinguir vías superpuestas.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Capas del modelo de datos"><table class="wide"><thead><tr><th scope="col">Capa</th><th scope="col">Entidades y responsabilidad</th></tr></thead><tbody>
+    <tr><th scope="row">Base visual</th><td>Terreno, agua, relieve y geometría detallada de monumentos e infraestructura. Archivos GLB por tesela y catálogos versionados. Se preservan los originales de Blender.</td></tr>
+    <tr><th scope="row">Mapa editable</th><td><code>MapRevision</code>, <code>Node</code>, <code>RoadSegment</code>, <code>Lane</code>, <code>Movement</code>, <code>Block</code>, <code>Building</code>, <code>Park</code> y <code>EquipmentPlacement</code>. Cada carril tiene sentido, ancho, polilínea XYZ, velocidad y nivel. Los movimientos enlazan carriles y contienen prioridades y zonas de conflicto.</td></tr>
+    <tr><th scope="row">Operación</th><td><code>SignalController</code>, <code>SignalHead</code>, <code>PhasePlan</code>, <code>Sensor</code>, <code>Camera</code>, <code>RestrictedZone</code>, <code>FleetProfile</code>, <code>SpawnPoint</code>, <code>Route</code>, <code>Closure</code> y <code>Diversion</code>. Todos referencian elementos canónicos del mapa.</td></tr>
+    <tr><th scope="row">Estado e historial</th><td><code>SimulationRun</code>, <code>Vehicle</code>, <code>Detection</code>, <code>Evidence</code>, <code>Alert</code>, <code>Incident</code>, <code>Event</code> y <code>Checkpoint</code>. Identidad de vehículo separada de su placa única ficticia. Las poses viven en memoria y los hechos relevantes se guardan con revisión y tick.</td></tr>
+  </tbody></table></div>
+  <p class="prose"><strong>Importación y edición.</strong> Conservar IDs existentes, asignar IDs nuevos e inmutables y registrar la procedencia de cada recurso. Generar carriles iniciales desde ejes de tramo y revisar intersecciones, glorietas, enlaces, túneles y terminales. Separar del GLB de fondo la geometría que se editará y generar sus formas 2D/3D a partir de los mismos datos. Una pieza compleja conserva su recurso visual de referencia. La extensión territorial incorpora las capas editables por zona hasta completar el mapa sin perder la apariencia existente.</p>
+</section>
+<section id="contratos">
+  <h2>API, sincronización y recuperación</h2>
+  <p class="prose">Los equipos comparten OpenAPI, esquemas de eventos y fixtures pequeños desde el principio. REST cubre consultas y cambios de configuración auditables. WebSocket distribuye eventos, posiciones y entradas de conducción. El servidor valida IDs, revisiones y permisos.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Contratos REST propuestos"><table class="wide"><thead><tr><th scope="col">Ruta representativa</th><th scope="col">Contrato</th></tr></thead><tbody>
+    <tr><th scope="row">Conexión</th><td><code>GET /api/v1/health</code> comprueba versión y disponibilidad. <code>POST /api/v1/session</code> establece una sesión local. <code>GET /api/v1/bootstrap</code> entrega revisión, manifiesto, estado y cursor.</td></tr>
+    <tr><th scope="row">Catastro</th><td><code>GET /api/v1/map/revisions/{rev}</code> descarga la revisión. <code>POST /api/v1/map/drafts</code> y sus operaciones <code>validate</code> y <code>publish</code> procesan borradores con revisión base y <code>commandId</code>. <code>409</code> marca conflicto y <code>422</code> una regla inválida.</td></tr>
+    <tr><th scope="row">Semáforos</th><td><code>GET /api/v1/signals</code>, <code>PUT /api/v1/signals/{id}/plan</code> y <code>POST /api/v1/signals/{id}/commands</code>.</td></tr>
+    <tr><th scope="row">Vehículos</th><td><code>POST /api/v1/vehicles</code>, <code>PUT /api/v1/fleet/settings</code>, <code>POST /api/v1/vehicles/{id}/control-lease</code> y <code>POST /api/v1/scenarios/{id}/run</code>.</td></tr>
+    <tr><th scope="row">Vigilancia</th><td>CRUD versionado de <code>/api/v1/sensors</code> y <code>/api/v1/cameras</code>. <code>GET /api/v1/detections</code> con filtros y evidencia asociada.</td></tr>
+    <tr><th scope="row">Centro</th><td><code>POST /api/v1/closures</code>, <code>DELETE /api/v1/closures/{id}</code>, <code>POST /api/v1/diversions</code>, <code>PATCH /api/v1/incidents/{id}</code>, <code>PATCH /api/v1/alerts/{id}</code> y <code>GET /api/v1/metrics</code>.</td></tr>
+  </tbody></table></div>
+  <h3>Contrato WebSocket</h3>
+  <ul>
+    <li><strong>Eventos duraderos.</strong> <code>map.published</code>, <code>signal.changed</code>, <code>closure.changed</code>, <code>diversion.changed</code>, <code>detection.recorded</code>, <code>alert.raised</code>, <code>alert.updated</code> e <code>incident.updated</code>. Incluyen ID, secuencia, simulación, revisión, tick y datos. Los comandos reintentables se deduplican por ID.</li>
+    <li><strong>Telemetría reemplazable.</strong> <code>simulation.snapshot</code> y <code>vehicles.frame</code> llevan instancia, secuencia de cuadro, revisión y tick. Los cinco paneles interpolan las posiciones recibidas. El servidor puede saltar cuadros para un cliente lento. Conserva el registro de eventos duraderos.</li>
+    <li><strong>Control y presencia.</strong> <code>vehicle.input</code> lleva reserva, secuencia, aceleración, freno y giro. El servidor rechaza entradas caducadas. <code>system.presence</code> y un latido indican disponibilidad.</li>
+    <li><strong>Reconexión.</strong> Reintentar con espera creciente y recuperar desde el último cursor compatible. Cuando el historial requerido ya no esté disponible, descargar una instantánea coherente y continuar desde su cursor. Los paneles indican si el estado mostrado es anterior a la desconexión.</li>
+  </ul>
+  <p class="prose"><strong>Persistencia.</strong> Un solo servidor accede a SQLite. Los cambios y su registro de eventos se guardan juntos. Se tomarán checkpoints del motor, con cinco segundos como intervalo inicial para medir, y copias restaurables de SQLite. Tras reiniciar, el servidor parte del último checkpoint consistente, recupera los cambios operativos duraderos posteriores y entra en pausa con las reservas WASD caducadas. El panel muestra a qué punto se recuperó la simulación.</p>
+</section>
+<section id="reglas">
+  <h2>Reglas de implementación</h2>
+  <h3>Catastro y publicación segura</h3>
+  <ol>
+    <li>Editar en un borrador sobre una revisión base. Previsualizar las mismas entidades en 2D y 3D. Las operaciones habituales se completan desde el editor.</li>
+    <li>Validar geometría, rasante, referencias, carriles, giros y ocupación. Mostrar si hay rutas, sensores, semáforos o zonas que deban reubicarse.</li>
+    <li>Preparar las teselas y la red resultante. Si se afecta un tramo ocupado, bloquear entradas, permitir la evacuación y volver a comprobar. Un cambio urgente requiere una pausa autorizada y una resolución explícita de la ocupación.</li>
+    <li>Publicar la revisión y activar el grafo en el límite de un tick. Cada panel aplica geometría, lógica y telemetría de la misma revisión. La reversión crea una nueva revisión con el contenido anterior.</li>
+  </ol>
+  <h3>Semáforos, rutas y WASD</h3>
+  <p class="prose">Los semáforos se vinculan a movimientos y líneas de detención. Validar verdes incompatibles, amarillo y despeje antes de aplicar cambios. Ocultar desactiva el cabezal de forma atómica y mostrarlo deja su activación bajo control explícito. Los filtros visuales personales solo afectan a la vista local. El cruce aplica la regla acordada para un controlador fuera de servicio.</p>
+  <p class="prose">La generación reserva un espacio libre y adjudica la placa de forma transaccional. El motor planifica sobre carriles, valida el cierre del bucle y aplica límites, perfiles de aceleración, frenado y seguimiento. Ante un cierre, las rutas automáticas se recalculan y los ocupantes pueden salir según la política del tramo. Si falta un camino permitido, el vehículo espera en un punto seguro. La conducción manual toma una reserva exclusiva y envía entradas. Todos los sistemas observan la misma trayectoria. Las infracciones intencionales están permitidas en el modo de prueba. Perder foco, reserva o conexión activa una detención controlada. Recuperar la ruta exige un carril libre y compatible.</p>
+  <h3>Colisiones, vigilancia y respuesta</h3>
+  <p class="prose">Usar envolventes orientadas según las dimensiones del catálogo, un índice espacial y comprobación de trayectorias entre ticks. Incluir cota y nivel para evitar falsos choques entre una vía y el puente que la cruza. El motor produce un hecho único del accidente y define la detención o bloqueo de los implicados. Vigilancia aplica reglas sobre la posición anterior y actual, cobertura y estado del cruce.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Reglas de detección"><table class="wide"><thead><tr><th scope="col">Detección</th><th scope="col">Condición que comprueba el servidor</th></tr></thead><tbody>
+    <tr><th scope="row">Exceso de velocidad</th><td>Velocidad medida frente al límite del carril, con umbral y duración configurables.</td></tr>
+    <tr><th scope="row">Sentido contrario</th><td>Rumbo frente al sentido del carril y tiempo mínimo para descartar una maniobra breve.</td></tr>
+    <tr><th scope="row">Cruce en rojo</th><td>Cruce de la línea de detención y estado del movimiento en ese instante.</td></tr>
+    <tr><th scope="row">Zona restringida</th><td>Entrada en la zona activa, comprobando nivel y permisos del vehículo.</td></tr>
+    <tr><th scope="row">Accidente</th><td>Hecho de colisión emitido por el motor, con vehículos implicados, ubicación y cobertura disponible.</td></tr>
+  </tbody></table></div>
+  <p class="prose">Cada detección conserva placa, ubicación, tipo, tick, sensor y evidencia de telemetría. El Centro recibe la alerta, puede confirmarla, asociarla a un incidente, coordinar una respuesta y resolverla. La primera versión incluye cámaras configurables con una vista activa. Quedan para una fase posterior las cámaras simultáneas, las imágenes o reproducción histórica y la física avanzada.</p>
+  <h3>Rendimiento inicial</h3>
+  <p class="prose">Probar con 20 ticks de simulación por segundo y hasta 10 actualizaciones por segundo de telemetría visible. Usar instancias de vehículos y equipamiento, teselas y detalle por distancia. Medir primero con 100 vehículos y después con 335 como escenario de carga. Son objetivos de evaluación sujetos al hardware. Establecer presupuestos de latencia, FPS y memoria tras la primera medición con los paneles abiertos.</p>
+</section>
+<section id="fases">
+  <h2>Fases y dependencias</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Fases de implementación y dependencias"><table class="wide"><thead><tr><th scope="col">Fase</th><th scope="col">Depende de</th><th scope="col">Resultado</th></tr></thead><tbody>
+    <tr><th scope="row">0 · Aprobación</th><td>Revisión de este plan.</td><td>Sector, reglas, permisos, hardware y escenarios aprobados.</td></tr>
+    <tr><th scope="row">1 · Base común</th><td>Fase 0.</td><td>Contratos, ejecutables mínimos por app, conexión, SQLite, publicación de recursos y primer empaquetado. Importación del mundo, carriles y giros del piloto.</td></tr>
+    <tr><th scope="row">2 · Núcleo de tránsito</th><td>Mapa piloto y contratos de la fase 1.</td><td>Motor, flota, circuitos, WASD, fases, prioridades, telemetría y detección de choque básica. Los cinco paneles observan el mismo vehículo.</td></tr>
+    <tr><th scope="row">3 · Edición y operación</th><td>Grafo, referencias y ocupación de las fases 1 y 2.</td><td>CRUD de Catastro con publicación 2D/3D. Centro de Control cierra, reabre y aplica desvíos. Validación de conflictos y reconexión.</td></tr>
+    <tr><th scope="row">4 · Vigilancia integrada</th><td>Poses, fases y mapa de las fases 2 y 3.</td><td>Coberturas, cámara activa, cinco detecciones, evidencia y gestión de alertas, accidentes y emergencias. Prueba integral en Madrid.</td></tr>
+    <tr><th scope="row">5 · Territorio completo</th><td>Flujo integral aprobado en el piloto.</td><td>Extensión por regiones. Carriles, giros, niveles y rutas verificados, con la apariencia y todas las zonas del mundo original.</td></tr>
+    <tr><th scope="row">6 · Distribución final</th><td>Territorio y funciones principales verificados.</td><td>Construcción reproducible, pruebas de rendimiento y recuperación, copia fuera del repositorio y prueba de cinco laptops sin Internet.</td></tr>
+    <tr><th scope="row">Posterior · Ampliaciones</th><td>Entrega principal estable.</td><td>Cámaras simultáneas, física avanzada, reproducción histórica y descubrimiento automático según prioridad.</td></tr>
+  </tbody></table></div>
+  <p class="prose">Los equipos pueden trabajar sus interfaces en paralelo con datos de prueba cuando el contrato esté firmado. Catastro entrega la topología y revisión al motor. Semáforos entrega fases por movimiento al motor y a Vigilancia. Vehículos entrega poses, velocidades y colisiones. Centro aplica restricciones que consumen el motor y las rutas. Vigilancia entrega alertas al Centro.</p>
+</section>
+<section id="aceptacion">
+  <h2>Pruebas de aceptación obligatorias</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Pruebas y resultados exigidos"><table class="wide"><thead><tr><th scope="col">Prueba</th><th scope="col">Resultado requerido</th></tr></thead><tbody>
+    <tr><th scope="row">Carpeta aislada</th><td>Copiar cada entrega por separado fuera del repositorio, a una ruta con espacios. Arrancar con <code>INICIAR.bat</code> sin acceso al código fuente, a carpetas vecinas, a Node global ni a Internet. Para cada cliente, conectarse al servidor de prueba a través de LAN o localhost. El Centro arranca desde su propia carpeta con su SQLite y sus recursos.</td></tr>
+    <tr><th scope="row">Cinco laptops por LAN</th><td>Aislar Internet y mantener la LAN. Iniciar un paquete diferente en cada equipo. Configurar y probar la IP y el puerto en pantalla. Validar sesión, estado de conexión y una secuencia completa entre las cinco aplicaciones.</td></tr>
+    <tr><th scope="row">Edición sincronizada</th><td>Crear, modificar y retirar elementos de cada tipo requerido. Publicar una revisión válida y verificar en los cinco paneles sus capas 2D/3D y su lógica. Confirmar que desaparece la geometría anterior y que una edición inválida conserva la revisión activa.</td></tr>
+    <tr><th scope="row">Semáforos y flota</th><td>Probar manual, automático, ciclos y conflictos. Ocultar desactiva y mostrar requiere activar. Conducir ST-001 mediante WASD, observarlo desde los otros sistemas, comprobar la unicidad de placas y completar una ruta en bucle.</td></tr>
+    <tr><th scope="row">Vigilancia y alertas</th><td>Ejecutar las cinco detecciones con casos positivos y de control. Comprobar cobertura, placa, lugar, evidencia, deduplicación y confirmación de la alerta. Un accidente debe llegar al Centro y poder gestionarse.</td></tr>
+    <tr><th scope="row">Cierre y desvío</th><td>Cerrar un tramo en uso, evacuar según la política, observar el desvío y comprobar reapertura. Rechazar desvíos que no enlacen carriles permitidos.</td></tr>
+    <tr><th scope="row">Corte de red y reinicio</th><td>Interrumpir LAN y luego el servidor durante un escenario. Verificar aviso de desconexión, vencimiento WASD, convergencia de revisiones, recuperación de configuraciones y alertas, y pérdida de movimiento dentro del margen que se apruebe.</td></tr>
+    <tr><th scope="row">Cobertura y rendimiento</th><td>Navegar el territorio completo, revisar puntos de referencia y comprobar recorridos entre ciudades y accesos especiales. Medir en la laptop anfitriona y en los clientes con la carga acordada.</td></tr>
+  </tbody></table></div>
+  <p class="prose"><strong>Registro de entrega.</strong> Guardar versión de cada paquete, inventario de equipos, configuración relevante, resultados por prueba y evidencias de la ejecución local y LAN. La aprobación final requiere superar ambos ensayos de independencia.</p>
+</section>
+<section id="aprobacion">
+  <h2>Decisiones para aprobar el inicio</h2>
+  <ul>
+    <li><strong>Sector y reglas.</strong> Confirmar un cruce y una glorieta del piloto de Madrid, sentido de circulación, prioridades, límites, retornos y comportamiento con semáforos desactivados.</li>
+    <li><strong>Ediciones excepcionales.</strong> Acordar quién autoriza una pausa o una reubicación y qué modificaciones de terreno o infraestructura compleja se incluirán tras el piloto.</li>
+    <li><strong>Operación y evidencia.</strong> Confirmar quién gestiona emergencias, cuánto tiempo se conserva la telemetría de incidentes y cuándo se considera resuelta una alerta.</li>
+    <li><strong>Laptops y recuperación.</strong> Confirmar equipo anfitrión, arquitectura Windows, red, política de acceso, pérdida admisible de movimiento y objetivos de rendimiento después de medir el piloto.</li>
+  </ul>
+  <p class="prose">El primer escenario de referencia conecta todo el flujo. Catastro publica un cambio, Semáforos controla el cruce, Vehículos conduce, Vigilancia registra la infracción y Centro de Control confirma la alerta y desvía el tránsito.</p>
+</section>
+</main></div>
+<footer class="foot"><div class="footer-inner"><a href="#inicio">Volver al inicio</a></div></footer>
+<script>
+'use strict';
+
+const unitsToMetres = .55;
+const roadWidth = 43;
+const laneOffset = 9;
+const junctionInset = 23;
+const restrictedZone = {left:470, top:302, right:561, bottom:360};
+const nodes = {
+  NW:[112,100], N:[410,100], NE:[708,100],
+  W:[112,249], X:[410,249], E:[708,249],
+  SW:[112,408], S:[410,408], SE:[708,408]
+};
+const links = [
+  ['NW','N'], ['N','NE'],
+  ['W','X','avenida'], ['X','E','avenida','east'],
+  ['SW','S'], ['S','SE'],
+  ['NW','W'], ['W','SW'],
+  ['N','X','paseo'], ['X','S','paseo'],
+  ['NE','E'], ['E','SE']
+];
+const lanes = new Map();
+const outgoing = new Map(Object.keys(nodes).map(node => [node, []]));
+for (const [first,second,road='perimetro',closure=null] of links) {
+  for (const [from,to] of [[first,second],[second,first]]) {
+    const [x,y] = nodes[from];
+    const [endX,endY] = nodes[to];
+    const distance = Math.hypot(endX-x,endY-y);
+    const dx = (endX-x)/distance;
+    const dy = (endY-y)/distance;
+    const lane = {
+      id:from+'-'+to, from, to, road, closure, dx, dy,
+      startX:x+dx*junctionInset-dy*laneOffset,
+      startY:y+dy*junctionInset+dx*laneOffset,
+      length:distance-2*junctionInset, angle:Math.atan2(dy,dx), axis:dx ? 'EW' : 'NS'
+    };
+    lanes.set(lane.id,lane);
+    outgoing.get(from).push(lane);
+  }
+}
+const stopLanes = [...lanes.values()].filter(lane => lane.to === 'X');
+const routeCache = new Map();
+const SCENARIOS = {
+  libre:{label:'Exploración libre', panel:'catastro', note:'Publica un cambio o explora los paneles. El tránsito sigue un ciclo automático.'},
+  cola:{label:'Hora punta y semáforos', panel:'semaforos', note:'La avenida empieza en rojo. Observa cómo crece la cola y cómo se libera al cambiar la fase.'},
+  rojo:{label:'Cruce en rojo', panel:'vigilancia', note:'ST-001 se aproxima desde el oeste y rebasa la línea en rojo dentro de la cobertura del sensor.'},
+  velocidad:{label:'Exceso de velocidad', panel:'vigilancia', note:'ST-001 supera el límite publicado de la avenida. La detección compara la velocidad medida con ese límite.'},
+  contramano:{label:'Sentido contrario', panel:'vigilancia', note:'ST-001 avanza al oeste por el carril que conduce al este. Observa el registro del sensor.'},
+  zona:{label:'Ingreso a zona restringida', panel:'vigilancia', note:'ST-001 entra por el acceso a la zona Z-01. El sensor registra el momento en que cruza su perímetro.'},
+  desvio:{label:'Cierre y desvío', panel:'centro', note:'El tramo este está cerrado. La ruta marcada rodea el cierre. Puedes reabrirlo desde este panel.'},
+  accidente:{label:'Accidente y respuesta', panel:'centro', note:'ST-001 se aproxima a un vehículo detenido. Confirma el incidente, coordina apoyo y resuélvelo desde el Centro.'}
+};
+const fleetPalette = ['#067c65','#dd9b42','#5a89ae','#497b76','#b56c63','#8c815a','#516ca5','#738d4d'];
+const keyboard = new Set();
+const touchKeys = new Set();
+const prefersReducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const defaultMap = {name:'Avenida del Retiro', limit:50, park:false, revision:1};
+let state;
+
+function shortestPath(from, goal, closed) {
+  const cacheKey = from+'-'+goal+'-'+closed;
+  if (routeCache.has(cacheKey)) return routeCache.get(cacheKey);
+  const seen = new Set([from]);
+  const queue = [{node:from, path:[]}];
+  for (const {node,path} of queue) {
+    if (node === goal) {
+      routeCache.set(cacheKey,path);
+      return path;
+    }
+    for (const lane of outgoing.get(node)) {
+      if (seen.has(lane.to) || (closed && lane.closure)) continue;
+      seen.add(lane.to);
+      queue.push({node:lane.to, path:path.concat(lane)});
+    }
+  }
+  return [];
+}
+
+function clock(time) {
+  const minutes = String(Math.floor(time/60)).padStart(2,'0');
+  const seconds = String(Math.floor(time%60)).padStart(2,'0');
+  return minutes+':'+seconds;
+}
+
+function putOnLane(vehicle,lane,distance) {
+  vehicle.lane = lane;
+  vehicle.distance = distance;
+  vehicle.x = lane.startX+distance*lane.dx;
+  vehicle.y = lane.startY+distance*lane.dy;
+  vehicle.angle = lane.angle;
+}
+
+function createVehicle(number,laneId,distance,goals,cruise=40) {
+  const vehicle = {
+    id:'ST-'+String(number).padStart(3,'0'), color:fleetPalette[(number-1)%fleetPalette.length],
+    goals, goalIndex:0, cruise, speed:0, mode:'auto', waiting:'', turn:null,
+    remaining:0, timers:{}, stoppedByIncident:false
+  };
+  putOnLane(vehicle,lanes.get(laneId),distance);
+  return vehicle;
+}
+
+function seedFleet(dense) {
+  const west = (distance,index) => createVehicle(index,'W-X',distance,['E','SE','SW','W'],43);
+  const main = dense ? [236,198,160,122,84,46].map((distance,i) => west(distance,i+1)) : [west(152,1),west(92,2)];
+  return main.concat([
+    createVehicle(7,'E-NE',37,['N','W','SE','NE'],37),
+    createVehicle(8,'NE-N',86,['S','SE','N'],36),
+    createVehicle(9,'S-X',69,['N','NW','SW','S'],41),
+    createVehicle(10,'NW-W',28,['SW','SE','NE','NW'],39),
+    createVehicle(11,'SE-S',68,['SW','NW','NE','SE'],40)
+  ]);
+}
+
+function placeTest(vehicle,x,y,angle,speed,remaining) {
+  Object.assign(vehicle,{x,y,angle,speed:speed/3.6,remaining,mode:'prueba',lane:null,turn:null,waiting:'',timers:{}});
+}
+
+function loadScenario(id,keepMap=true) {
+  clearControls();
+  const map = keepMap && state ? {...state.map} : {...defaultMap};
+  const view = keepMap && state ? state.view : 'plan';
+  const scenario = SCENARIOS[id];
+  state = {
+    scenario:id, panel:scenario.panel, view, map, time:0, paused:id==='libre' && prefersReducedMotion.matches,
+    vehicles:seedFleet(id==='cola'), selectedVehicle:'ST-001', selectedAlert:null,
+    signal:{visible:true,active:true,mode:'auto',phase:0,elapsed:0,axis:'EW',change:null,greenEW:8,greenNS:6},
+    sensor:{active:true,radius:53,zone:true}, closed:false, rerouted:new Set(),
+    events:[], alerts:[],
+    junctions:new Map()
+  };
+  const vehicle = state.vehicles[0];
+  if (id==='cola') state.signal.phase = 3;
+  if (['rojo','velocidad','contramano','zona','accidente'].includes(id)) {
+    state.sensor.radius = 85;
+    state.vehicles = state.vehicles.filter(car => car.id !== 'ST-002');
+  }
+  if (id==='rojo') {
+    Object.assign(state.signal,{mode:'manual',axis:'stop'});
+    placeTest(vehicle,342,258,0,36,112);
+  } else if (id==='velocidad') {
+    Object.assign(state.signal,{mode:'manual',axis:'EW'});
+    placeTest(vehicle,303,258,0,73,235);
+  } else if (id==='contramano') {
+    placeTest(vehicle,501,258,Math.PI,32,76);
+  } else if (id==='zona') {
+    placeTest(vehicle,505,274,Math.PI/2,24,63);
+  } else if (id==='accidente') {
+    Object.assign(state.signal,{mode:'manual',axis:'EW'});
+    placeTest(vehicle,340,258,0,44,124);
+    const obstacle = createVehicle(12,'W-X',242,['E','SW','W']);
+    Object.assign(obstacle,{x:435,y:258,lane:null,mode:'detenido'});
+    state.vehicles.push(obstacle);
+  }
+  if (id==='desvio') state.closed = true;
+  syncInputs();
+  announce(id==='libre' ? 'Sector listo para explorar.' : 'Escenario iniciado · '+scenario.label);
+}
+
+function phaseDuration(signal,index=signal.phase) {
+  return [signal.greenEW,2,1,signal.greenNS,2,1][index];
+}
+
+function signalAspects() {
+  const signal = state.signal;
+  if (!signal.active) return {EW:'apagado',NS:'apagado'};
+  const status = {EW:'rojo',NS:'rojo'};
+  if (signal.change) {
+    if (signal.change.elapsed < 2) status[signal.change.from] = 'amarillo';
+    return status;
+  }
+  if (signal.mode==='manual') {
+    if (signal.axis!=='stop') status[signal.axis]='verde';
+    return status;
+  }
+  if (signal.phase===0 || signal.phase===1) status.EW=signal.phase===0 ? 'verde' : 'amarillo';
+  if (signal.phase===3 || signal.phase===4) status.NS=signal.phase===3 ? 'verde' : 'amarillo';
+  return status;
+}
+
+function finishSignalChange(mode,axis) {
+  Object.assign(state.signal,{mode,axis,phase:0,elapsed:0,change:null});
+}
+
+function commandSignal(mode,axis) {
+  const signal=state.signal;
+  const colors=signalAspects();
+  const previous=['EW','NS'].find(group => colors[group]!=='rojo');
+  if (previous && previous!==axis) signal.change={from:previous,elapsed:0,mode,axis};
+  else finishSignalChange(mode,axis);
+}
+
+function advanceSignal(dt) {
+  const signal=state.signal;
+  if (!signal.active) return;
+  if (signal.change) {
+    signal.change.elapsed+=dt;
+    if (signal.change.elapsed>=3) finishSignalChange(signal.change.mode,signal.change.axis);
+    return;
+  }
+  if (signal.mode!=='auto') return;
+  signal.elapsed+=dt;
+  if (signal.elapsed>=phaseDuration(signal)) {
+    signal.elapsed-=phaseDuration(signal);
+    signal.phase=(signal.phase+1)%6;
+  }
+}
+
+function goalFrom(vehicle, node) {
+  const index = vehicle.goalIndex;
+  return vehicle.goals[index]===node ? (index+1)%vehicle.goals.length : index;
+}
+
+function planRoute(vehicle, from) {
+  const index = goalFrom(vehicle,from);
+  const goal = vehicle.goals[index];
+  const path = shortestPath(from,goal,state.closed);
+  const avoided = state.closed && shortestPath(from,goal,false).some(lane => lane.closure);
+  return {path, index, avoided};
+}
+
+function recordDetour(vehicle) {
+  if (state.rerouted.has(vehicle.id)) return;
+  state.rerouted.add(vehicle.id);
+  if (vehicle.id===state.selectedVehicle) announce(vehicle.id+' recalculó su ruta por el cierre del tramo este.');
+}
+
+function distanceOnLane(vehicle,lane) {
+  const dx=vehicle.x-lane.startX;
+  const dy=vehicle.y-lane.startY;
+  const distance=dx*lane.dx+dy*lane.dy;
+  const lateral=dx*lane.dy-dy*lane.dx;
+  return Math.abs(lateral)<=10 && distance>=-5 && distance<=lane.length+26 ? distance : null;
+}
+
+function remainingClearance(vehicle,lane,distance) {
+  let gap=Infinity;
+  for (const other of state.vehicles) {
+    if (other===vehicle || other.turn) continue;
+    const position=other.lane===lane ? other.distance : other.lane ? null : distanceOnLane(other,lane);
+    if (position!==null && position>=distance) gap=Math.min(gap,position-distance);
+  }
+  return gap;
+}
+
+function beginTurn(vehicle,nextLane,goalIndex) {
+  const lane=vehicle.lane;
+  const [centerX,centerY]=nodes[lane.to];
+  const straight=lane.axis===nextLane.axis && lane.dx===nextLane.dx && lane.dy===nextLane.dy;
+  const x=straight ? (vehicle.x+nextLane.startX)/2 : centerX;
+  const y=straight ? (vehicle.y+nextLane.startY)/2 : centerY;
+  vehicle.goalIndex=goalIndex;
+  vehicle.turn={
+    node:lane.to, nextLane, ax:vehicle.x, ay:vehicle.y, x,y, distance:0,
+    length:Math.hypot(x-vehicle.x,y-vehicle.y)+Math.hypot(nextLane.startX-x,nextLane.startY-y)
+  };
+  vehicle.lane=null;
+  state.junctions.set(lane.to,vehicle.id);
+}
+
+function releaseTurn(vehicle) {
+  if (vehicle.turn) state.junctions.delete(vehicle.turn.node);
+  vehicle.turn=null;
+}
+
+function advanceTurn(vehicle,dt) {
+  const turn=vehicle.turn;
+  const {nextLane} = turn;
+  vehicle.speed=Math.min(8,vehicle.speed+4*dt);
+  turn.distance+=vehicle.speed*dt/unitsToMetres;
+  const t=Math.min(1,turn.distance/turn.length);
+  const s=1-t;
+  vehicle.x=s*s*turn.ax+2*s*t*turn.x+t*t*nextLane.startX;
+  vehicle.y=s*s*turn.ay+2*s*t*turn.y+t*t*nextLane.startY;
+  vehicle.angle=Math.atan2(s*(turn.y-turn.ay)+t*(nextLane.startY-turn.y),s*(turn.x-turn.ax)+t*(nextLane.startX-turn.x));
+  if (t===1) {
+    releaseTurn(vehicle);
+    putOnLane(vehicle,nextLane,0);
+  }
+}
+
+function limitFor(vehicle) {
+  if (vehicle.lane) return vehicle.lane.road==='avenida' ? state.map.limit : 40;
+  return isOnMainRoad(vehicle) ? state.map.limit : 40;
+}
+
+function advanceAuto(vehicle,dt) {
+  if (vehicle.turn) { advanceTurn(vehicle,dt); return; }
+  const lane=vehicle.lane;
+  const {path,index,avoided}=planRoute(vehicle,lane.to);
+  const next=path[0];
+  if (avoided && next) recordDetour(vehicle);
+  const light=lane.to==='X' && state.signal.active && signalAspects()[lane.axis]!=='verde';
+  const [junctionX,junctionY]=nodes[lane.to];
+  const occupied=state.junctions.has(lane.to) ||
+    state.vehicles.some(car => car.stoppedByIncident && Math.hypot(car.x-junctionX,car.y-junctionY)<28);
+  const nextBusy=next && remainingClearance(vehicle,next,-5)<31;
+  const gap=remainingClearance(vehicle,lane,vehicle.distance);
+  const available=Math.max(0,Math.min(lane.length-vehicle.distance,gap-23));
+  const blocked=light || occupied || !next || nextBusy || gap<Infinity;
+  const limit=Math.min(vehicle.cruise,limitFor(vehicle))/3.6;
+  const target=blocked ? Math.min(limit,Math.sqrt(2*4.4*available*unitsToMetres)) : limit;
+  vehicle.speed=target<vehicle.speed ? Math.max(target,vehicle.speed-6*dt) : Math.min(target,vehicle.speed+3.3*dt);
+  const step=Math.min(available,vehicle.speed*dt/unitsToMetres);
+  putOnLane(vehicle,lane,vehicle.distance+step);
+  vehicle.waiting='';
+  if (lane.length-vehicle.distance<.08 && !light && !occupied && next && !nextBusy) {
+    beginTurn(vehicle,next,index);
+  } else if (available<.25 && blocked) {
+    vehicle.speed=0;
+    vehicle.waiting=light && gap===Infinity ? 'Semáforo' : gap<Infinity || nextBusy ? 'Separación' : occupied ? 'Cruce ocupado' : 'Sin ruta';
+  }
+}
+
+function isOnMainRoad(vehicle) {
+  return vehicle.x>=nodes.W[0] && vehicle.x<=nodes.E[0] && Math.abs(vehicle.y-nodes.X[1])<=roadWidth/2;
+}
+
+function isInZone(vehicle) {
+  const {left,top,right,bottom}=restrictedZone;
+  return vehicle.x>=left && vehicle.y>=top && vehicle.x<=right && vehicle.y<=bottom;
+}
+
+function isCovered(vehicle) {
+  return state.sensor.active && Math.hypot(vehicle.x-nodes.X[0],vehicle.y-nodes.X[1])*unitsToMetres<=state.sensor.radius;
+}
+
+function crossedLine(before,vehicle,lane) {
+  const x=lane.startX+lane.length*lane.dx;
+  const y=lane.startY+lane.length*lane.dy;
+  const beforeSide=(before.x-x)*lane.dx+(before.y-y)*lane.dy;
+  const afterSide=(vehicle.x-x)*lane.dx+(vehicle.y-y)*lane.dy;
+  if (beforeSide>=0 || afterSide<0) return false;
+  const fraction=-beforeSide/(afterSide-beforeSide);
+  const hitX=before.x+(vehicle.x-before.x)*fraction;
+  const hitY=before.y+(vehicle.y-before.y)*fraction;
+  return Math.abs((hitX-x)*lane.dy-(hitY-y)*lane.dx)<10 && isCovered({x:hitX,y:hitY});
+}
+
+function recordAlert(type,vehicle,detail,other=null,detected=true) {
+  const plates=other ? [vehicle.id,other.id] : [vehicle.id];
+  const alert={
+    id:'A-'+String(state.alerts.length+1).padStart(2,'0'), type, plates,
+    x:vehicle.x,y:vehicle.y,time:state.time,revision:state.map.revision,status:'Pendiente',
+    detected,detail, location:type==='Ingreso a zona restringida' ? 'Zona Z-01' :
+      isOnMainRoad(vehicle) ? state.map.name : 'Sector piloto'
+  };
+  state.alerts.push(alert);
+  state.selectedAlert=alert.id;
+  announce(type+' · '+plates.join(' y ')+'. Alerta enviada al Centro de Control.');
+  return alert;
+}
+
+function sustainedRule(vehicle,id,condition,dt,report) {
+  const timer=vehicle.timers[id] || {time:0,sent:false};
+  if (!condition) {
+    if (timer.time || timer.sent) vehicle.timers[id]={time:0,sent:false};
+    return;
+  }
+  timer.time+=dt;
+  vehicle.timers[id]=timer;
+  if (timer.time>=.6 && !timer.sent) {
+    timer.sent=true;
+    report();
+  }
+}
+
+function inspectMovement(vehicle,before,dt) {
+  const colors=signalAspects();
+  const lane=stopLanes.find(candidate => colors[candidate.axis]==='rojo' && crossedLine(before,vehicle,candidate));
+  if (lane) recordAlert('Cruce en rojo',vehicle,'Línea de detención · semáforo en rojo');
+  const main=isOnMainRoad(vehicle);
+  const coverage=isCovered(vehicle);
+  const speed=vehicle.speed*3.6;
+  const facing=Math.cos(vehicle.angle);
+  sustainedRule(vehicle,'velocidad',main && coverage && speed>state.map.limit+5,dt,() =>
+    recordAlert('Exceso de velocidad',vehicle,Math.round(speed)+' km/h · límite publicado '+state.map.limit+' km/h'));
+  sustainedRule(vehicle,'contramano',main && coverage && speed>9 &&
+    (vehicle.y>nodes.X[1] ? facing<-.7 : facing>.7),dt,() =>
+    recordAlert('Sentido contrario',vehicle,'Rumbo opuesto al sentido del carril'));
+  if (state.sensor.zone && coverage && !isInZone(before) && isInZone(vehicle)) {
+    recordAlert('Ingreso a zona restringida',vehicle,'Cruce del perímetro vigilado');
+  }
+}
+
+function moveFreely(vehicle,distance,dt) {
+  const before={x:vehicle.x,y:vehicle.y};
+  const x=Math.min(785,Math.max(36,vehicle.x+Math.cos(vehicle.angle)*distance));
+  const y=Math.min(464,Math.max(52,vehicle.y+Math.sin(vehicle.angle)*distance));
+  const barrierX=(nodes.X[0]+nodes.E[0])/2;
+  if (state.closed && (before.x-barrierX)*(x-barrierX)<=0 && before.x!==x) {
+    const barrierY=before.y+(y-before.y)*(barrierX-before.x)/(x-before.x);
+    if (Math.abs(barrierY-nodes.X[1])<=roadWidth/2) { vehicle.speed=0; return; }
+  }
+  vehicle.x=x;
+  vehicle.y=y;
+  inspectMovement(vehicle,before,dt);
+}
+
+function advanceTest(vehicle,dt) {
+  if (vehicle.remaining<=0) { vehicle.speed=0; return; }
+  const distance=Math.min(vehicle.remaining,vehicle.speed*dt/unitsToMetres);
+  vehicle.remaining-=distance;
+  moveFreely(vehicle,distance,dt);
+  if (vehicle.remaining<=0) vehicle.speed=0;
+}
+
+function hasControl(key) { return keyboard.has(key) || touchKeys.has(key); }
+
+function advanceManual(vehicle,dt,controls=true) {
+  const acceleration=controls && hasControl('s') ? -9 : controls && hasControl('w') ? 5.2 : -4;
+  vehicle.speed=Math.min(25,Math.max(0,vehicle.speed+acceleration*dt));
+  const turn=controls ? Number(hasControl('d'))-Number(hasControl('a')) : 0;
+  vehicle.angle+=turn*dt*(vehicle.speed>.3 ? 1.65 : 1.2);
+  if (vehicle.speed>0) moveFreely(vehicle,vehicle.speed*dt/unitsToMetres,dt);
+}
+
+function findCollisions() {
+  const cars=state.vehicles;
+  for (let i=0;i<cars.length;i++) {
+    for (let j=i+1;j<cars.length;j++) {
+      const a=cars[i], b=cars[j];
+      if (a.stoppedByIncident && b.stoppedByIncident) continue;
+      if (a.mode==='auto' && b.mode==='auto') continue;
+      if (Math.max(a.speed,b.speed)<1.2 || Math.hypot(a.x-b.x,a.y-b.y)>19) continue;
+      for (const car of [a,b]) {
+        releaseTurn(car);
+        Object.assign(car,{mode:'detenido',speed:0,waiting:'',stoppedByIncident:true});
+      }
+      const covered=isCovered(a) || isCovered(b);
+      recordAlert('Accidente',a,covered ? 'Colisión registrada por el motor y observada por S-01' : 'Colisión registrada por el motor',b,covered);
+      clearControls();
+    }
+  }
+}
+
+function simulate(dt) {
+  state.time+=dt;
+  advanceSignal(dt);
+  for (const vehicle of state.vehicles) {
+    if (vehicle.mode==='auto') advanceAuto(vehicle,dt);
+    else if (vehicle.mode==='manual') advanceManual(vehicle,dt,state.panel==='vehiculos' && vehicle.id===state.selectedVehicle);
+    else if (vehicle.mode==='prueba') advanceTest(vehicle,dt);
+  }
+  findCollisions();
+}
+
+function restoreAuto(vehicle) {
+  let best=null;
+  for (const lane of lanes.values()) {
+    if (state.closed && lane.closure) continue;
+    const dx=vehicle.x-lane.startX, dy=vehicle.y-lane.startY;
+    const distance=Math.max(3,Math.min(lane.length-4,dx*lane.dx+dy*lane.dy));
+    const x=lane.startX+distance*lane.dx;
+    const y=lane.startY+distance*lane.dy;
+    const occupied=state.vehicles.some(other => other!==vehicle && Math.hypot(other.x-x,other.y-y)<24);
+    const penalty=(1-Math.cos(vehicle.angle-lane.angle))*6;
+    const score=Math.hypot(vehicle.x-x,vehicle.y-y)+penalty;
+    if (!occupied && (!best || score<best.score)) best={lane,distance,score};
+  }
+  if (!best) return false;
+  releaseTurn(vehicle);
+  putOnLane(vehicle,best.lane,best.distance);
+  Object.assign(vehicle,{mode:'auto',speed:0,waiting:'',stoppedByIncident:false,timers:{}});
+  return true;
+}
+
+
+const $ = id => document.getElementById(id);
+const canvas=$('world');
+const ctx=canvas.getContext('2d');
+const back=document.createElement('canvas');
+back.width=canvas.width;
+back.height=canvas.height;
+let drawing=ctx;
+let backgroundKey='';
+
+const cityBlocks=[
+  [147,132,231,174,33], [248,129,365,206,48], [150,189,221,217,21],
+  [445,131,511,204,39], [528,131,596,166,27], [612,132,675,190,51], [535,181,593,217,31],
+  [147,284,212,350,40], [228,284,288,321,31], [305,288,373,367,51], [228,337,288,373,24],
+  [584,287,670,338,43], [594,350,657,374,27], [147,437,242,460,22], [278,436,352,461,27],
+  [461,437,545,459,22], [591,435,669,459,27], [154,49,231,70,23], [486,47,570,70,24]
+];
+const crossStreetName='Paseo del Prado';
+const lampColor={verde:'#82f0a7',amarillo:'#ffdc78',rojo:'#ff7c69',apagado:'#a4b3a7'};
+
+function project(x,y,z=0) {
+  if (state.view==='plan') return [x,y];
+  return [410+(x-410)*.76-(y-251)*.55,272+(x-410)*.275+(y-251)*.412-z];
+}
+
+function path(points) {
+  drawing.beginPath();
+  points.forEach(([x,y,z],i) => {
+    const [px,py]=project(x,y,z);
+    if (i) drawing.lineTo(px,py);
+    else drawing.moveTo(px,py);
+  });
+}
+
+function polygon(points,fill,edge,width=1) {
+  path(points);
+  drawing.closePath();
+  if (fill) { drawing.fillStyle=fill; drawing.fill(); }
+  if (edge) { drawing.strokeStyle=edge; drawing.lineWidth=width; drawing.stroke(); }
+}
+
+function rect(x,y,right,bottom,fill,edge) {
+  polygon([[x,y],[right,y],[right,bottom],[x,bottom]],fill,edge);
+}
+
+function line(points,color,width=2,dash=[]) {
+  path(points);
+  drawing.strokeStyle=color;
+  drawing.lineWidth=width;
+  drawing.setLineDash(dash);
+  drawing.stroke();
+  drawing.setLineDash([]);
+}
+
+function point(x,y,radius,color,z=0) {
+  const [px,py]=project(x,y,z);
+  drawing.beginPath();
+  drawing.arc(px,py,radius,0,Math.PI*2);
+  drawing.fillStyle=color;
+  drawing.fill();
+}
+
+function label(x,y,message,options={}) {
+  const [px,py]=project(x,y,options.z);
+  drawing.font=(options.weight ?? '650')+' '+(options.size ?? 16)+'px Segoe UI, sans-serif';
+  drawing.textAlign=options.align ?? 'center';
+  drawing.lineJoin='round';
+  drawing.lineWidth=3.8;
+  drawing.strokeStyle=options.outline ?? '#edf2e4';
+  drawing.strokeText(message,px,py);
+  drawing.fillStyle=options.color ?? '#1d463a';
+  drawing.fillText(message,px,py);
+}
+
+function building([x,y,right,bottom,height],i) {
+  const z=state.view==='iso' ? height : 0;
+  const roofs=['#c4d0ba','#bcc8b8','#d2ceb4','#bccbc3'];
+  if (z) {
+    polygon([[right,y],[right,bottom],[right,bottom,z],[right,y,z]],'#8a9e8e','#738b7e');
+    polygon([[x,bottom],[right,bottom],[right,bottom,z],[x,bottom,z]],'#a2ae9a','#738b7e');
+  }
+  polygon([[x,y,z],[right,y,z],[right,bottom,z],[x,bottom,z]],roofs[i%roofs.length],'#829686',1.4);
+  polygon([[x+7,y+6,z],[right-7,y+6,z],[right-7,y+11,z],[x+7,y+11,z]],'#e5ebd9');
+}
+
+function street(a,b,halfWidth,color) {
+  const [x,y]=nodes[a], [right,bottom]=nodes[b];
+  if (y===bottom) rect(x-halfWidth,y-halfWidth,right+halfWidth,y+halfWidth,color);
+  else rect(x-halfWidth,y-halfWidth,x+halfWidth,bottom+halfWidth,color);
+}
+
+function tree(x,y) {
+  const iso=state.view==='iso';
+  if (iso) line([[x,y],[x,y,10]],'#6c6248',1.8);
+  point(x+2,y+2,6,'#577d56',iso ? 10 : 0);
+  point(x,y,5.3,'#7c9e6b',iso ? 11 : 0);
+}
+
+function paintDistrict() {
+  if (!ctx) return;
+  const key=[state.view,state.map.revision,state.map.park,state.map.name,state.map.limit].join('|');
+  if (key===backgroundKey) return;
+  backgroundKey=key;
+  drawing=back.getContext('2d');
+  drawing.fillStyle='#dce8d5';
+  drawing.fillRect(0,0,canvas.width,canvas.height);
+  rect(49,38,771,477,'#edf2e4','#97b19b');
+  for (let x=72;x<764;x+=27) line([[x,39],[x,476]],'#e0e9d9',1);
+  for (let y=63;y<469;y+=27) line([[50,y],[770,y]],'#e0e9d9',1);
+  for (const [a,b] of links) street(a,b,roadWidth/2+7,'#bdc9b3');
+  for (const [a,b] of links) street(a,b,roadWidth/2,'#495b56');
+  for (const [a,b] of links) {
+    const [x,y]=nodes[a], [right,bottom]=nodes[b];
+    const dx=Math.sign(right-x), dy=Math.sign(bottom-y);
+    line([[x+dx*29,y+dy*29],[right-dx*29,bottom-dy*29]],'#a8b8a8',1.6,[9,9]);
+  }
+  for (const lane of stopLanes) {
+    const x=lane.startX+lane.length*lane.dx;
+    const y=lane.startY+lane.length*lane.dy;
+    line([[x+lane.dy*8,y-lane.dx*8],[x-lane.dy*8,y+lane.dx*8]],'#f8f5df',2.6);
+    for (const d of [-13,-6,1,8,15]) {
+      const px=nodes.X[0]+lane.dy*d+lane.dx*-13;
+      const py=nodes.X[1]-lane.dx*d+lane.dy*-13;
+      line([[px-lane.dx*3,py-lane.dy*3],[px+lane.dx*3,py+lane.dy*3]],'#c2cabb',1.8);
+    }
+  }
+  rect(316,326,371,372,state.map.park ? '#a8c696' : '#e4ecdb','#9eaf99');
+  cityBlocks.forEach((block,i) => { if (i!==9 || !state.map.park) building(block,i); });
+  if (state.map.park) {
+    line([[317,360],[369,340]],'#edf4d6',3.5);
+    [[325,341],[338,362],[359,348],[360,332]].forEach(([x,y]) => tree(x,y));
+    label(346,389,'Parque publicado',{size:14});
+  }
+  [[136,162],[137,207],[357,220],[462,215],[638,207],[666,213],[687,289],[180,224],[305,279],[275,382],[585,379],[164,77],[675,78]].forEach(([x,y]) => tree(x,y));
+  rect(498,270,514,304,'#9eae9f');
+  label(243,239,state.map.name,{size:16});
+  label(457,191,crossStreetName,{size:14,align:'left'});
+  label(651,230,state.map.limit+' km/h',{size:14});
+  drawing=ctx;
+}
+
+function paintCoverage() {
+  if (state.sensor.zone) {
+    const {left,top,right,bottom}=restrictedZone;
+    rect(left,top,right,bottom,'rgba(219,176,96,.31)','#9b661b');
+    for (let y=top+8;y<bottom;y+=10) line([[left+3,y],[right-3,y]],'rgba(139,102,56,.28)',1);
+    label((left+right)/2,bottom-8,'Zona Z-01',{color:'#633f15',size:14});
+  }
+  if (!state.sensor.active) return;
+  const radius=state.sensor.radius/unitsToMetres;
+  const [cx,cy]=nodes.X;
+  const outline=Array.from({length:48},(_,i) => {
+    const angle=i*Math.PI/24;
+    return [cx+radius*Math.cos(angle),cy+radius*Math.sin(angle)];
+  });
+  polygon(outline,'rgba(60,108,175,.14)','#436aa6',1.9);
+  point(cx+27,cy-30,7,'#365e98',state.view==='iso' ? 15 : 0);
+  label(cx+57,cy-33,'S-01',{color:'#254e7e',size:13});
+}
+
+function paintClosure(vehicle) {
+  if (!state.closed) return;
+  const lane=vehicle.lane || vehicle.turn?.nextLane;
+  const from=lane ? lane.to : 'X';
+  const route=planRoute(vehicle,from);
+  const displayed=route.avoided && route.path.length ? route.path : shortestPath('X','E',true);
+  line([nodes[displayed[0].from],...displayed.map(segment => nodes[segment.to])],'#ffca73',4,[10,8]);
+  const x=(nodes.X[0]+nodes.E[0])/2;
+  const y=nodes.X[1];
+  line([[x,y-21],[x,y+21]],'#fae8dd',12);
+  line([[x,y-21],[x,y+21]],'#a7392e',8,[7,5]);
+  label(x+4,y-27,'Tramo cerrado',{color:'#8a271c',size:14});
+}
+
+function paintSignal() {
+  if (!state.signal.visible) return;
+  const aspects=signalAspects();
+  const z=state.view==='iso' ? 25 : 0;
+  for (const lane of stopLanes) {
+    const x=lane.startX+lane.length*lane.dx-lane.dy*18;
+    const y=lane.startY+lane.length*lane.dy+lane.dx*18;
+    if (z) line([[x,y],[x,y,z]],'#263d33',2.8);
+    point(x,y,9,'#203a31',z);
+    point(x,y,5.5,lampColor[aspects[lane.axis]],z);
+  }
+}
+
+function paintCar(vehicle) {
+  const selected=vehicle.id===state.selectedVehicle;
+  const cos=Math.cos(vehicle.angle), sin=Math.sin(vehicle.angle);
+  const base=state.view==='iso' ? 4 : 0;
+  const corners=[[-11,-5.8],[8,-5.8],[12,-4.2],[12,4.2],[8,5.8],[-11,5.8]];
+  const transform=([x,y],z=base) => [vehicle.x+x*cos-y*sin,vehicle.y+y*cos+x*sin,z];
+  polygon(corners.map(point => transform(point,0)),'#324c43');
+  polygon(corners.map(point => transform(point)),vehicle.stoppedByIncident ? '#b04334' : vehicle.color,selected ? '#e8ffb8' : '#eff2d9',selected ? 2.7 : 1.25);
+  polygon([[1,-4],[5,-4],[5,4],[1,4]].map(point => transform(point)),'#dde8d6');
+  if (selected) label(vehicle.x,vehicle.y-14,vehicle.id,{size:13,outline:'#17352b',color:'#f4ffe6',z:base});
+}
+
+function draw() {
+  if (!ctx) return;
+  paintDistrict();
+  ctx.drawImage(back,0,0);
+  const current=getVehicle();
+  paintCoverage();
+  paintClosure(current);
+  paintSignal();
+  [...state.vehicles].sort((a,b) => a.y-b.y).forEach(paintCar);
+  const alert=selectedAlert();
+  if (alert && alert.status!=='Resuelta') {
+    const z=state.view==='iso' ? 36 : 20;
+    const y=state.view==='iso' ? alert.y : alert.y-20;
+    if (state.view==='iso') line([[alert.x,y],[alert.x,y,z]],'#a6382e',1.8);
+    point(alert.x,y,10,'#aa4033',z);
+    label(alert.x,y+4,'!',{z,size:13,color:'#fffbeb',outline:'#aa4033'});
+  }
+}
+
+function setText(id,value) {
+  const node=$(id);
+  if (node.textContent!==String(value)) node.textContent=value;
+}
+
+function clearControls() {
+  keyboard.clear();
+  touchKeys.clear();
+}
+function getVehicle() { return state.vehicles.find(vehicle => vehicle.id===state.selectedVehicle); }
+function selectedAlert() { return state.alerts.find(alert => alert.id===state.selectedAlert); }
+
+function routeText(vehicle) {
+  const lane=vehicle.lane || vehicle.turn?.nextLane;
+  if (!lane || vehicle.mode!=='auto') return '';
+  if (state.closed && lane.closure) return 'Evacuando el tramo cerrado.';
+  if (state.closed && state.rerouted.has(vehicle.id)) return 'Ruta recalculada por el cierre del tramo este.';
+  return 'Ruta en bucle · límite de este tramo '+limitFor(vehicle)+' km/h.';
+}
+
+function announce(message) {
+  state.events.unshift({time:state.time,message});
+  state.events=state.events.slice(0,6);
+  setText('demo-status',message);
+  $('event-log').replaceChildren(...state.events.map(event => {
+    const row=document.createElement('li');
+    const timestamp=document.createElement('time');
+    timestamp.textContent=clock(event.time);
+    const text=document.createElement('span');
+    text.textContent=event.message;
+    row.append(timestamp,text);
+    return row;
+  }));
+  render();
+}
+
+function refreshSelect(id,items,selected,empty) {
+  const select=$(id);
+  const signature=items.map(item => item.id+':'+item.label).join(';');
+  if (select.dataset.options!==signature) {
+    select.dataset.options=signature;
+    select.replaceChildren(...(items.length ? items : [{id:'',label:empty}]).map(item => {
+      const option=document.createElement('option');
+      option.value=item.id;
+      option.textContent=item.label;
+      return option;
+    }));
+  }
+  select.disabled=!items.length;
+  select.value=items.some(item => item.id===selected) ? selected : items[0]?.id || '';
+}
+
+function topLabel(color) { return color[0].toUpperCase()+color.slice(1); }
+
+function renderSignal() {
+  const signal=state.signal;
+  const colors=signalAspects();
+  for (const [axis,id] of [['EW','phase-ew'],['NS','phase-ns']]) {
+    $(id).dataset.light=colors[axis];
+    setText(id,topLabel(colors[axis]));
+  }
+  let description='Control manual';
+  if (!signal.visible) description='Oculto y desactivado';
+  else if (!signal.active) description='Visible y desactivado';
+  else if (signal.change) description='Cambio de fase · '+Math.max(1,Math.ceil(3-signal.change.elapsed))+' s';
+  else if (signal.mode==='auto') description='Ciclo automático · '+Math.max(1,Math.ceil(phaseDuration(signal)-signal.elapsed))+' s';
+  setText('signal-status',description);
+  setText('world-summary',state.map.name+' · '+state.map.limit+' km/h · E–O '+colors.EW+' · N–S '+colors.NS+' · '+(state.closed ? 'tramo este cerrado' : 'tramo este habilitado')+(state.map.park ? ' · parque publicado' : ''));
+}
+
+function renderTelemetry() {
+  const current=getVehicle();
+  setText('sim-time','Tiempo simulado '+clock(state.time));
+  setText('metric-fleet',state.vehicles.length);
+  setText('metric-queue',state.vehicles.filter(vehicle => vehicle.waiting).length);
+  setText('metric-alerts',state.alerts.filter(alert => alert.status!=='Resuelta').length);
+  setText('metric-detours',state.rerouted.size);
+  const modes={auto:'Automático',manual:'Control WASD',prueba:'En prueba',detenido:'Detenido'};
+  setText('vehicle-status',modes[current.mode]+' · '+Math.round(current.speed*3.6)+' km/h'+(current.waiting ? ' · '+current.waiting : ''));
+  setText('vehicle-route',routeText(current) || 'Posición en el croquis · X '+Math.round(current.x)+' / Y '+Math.round(current.y));
+  renderSignal();
+}
+
+function describeEvidence(alert) {
+  return alert.id+' · '+alert.plates.join(' y ')+' · '+alert.type+' · '+alert.location+
+    ' · '+clock(alert.time)+' · revisión '+alert.revision+' · '+(alert.detected ? 'Sensor S-01' : 'Motor')+
+    '. '+alert.detail+'.';
+}
+
+function render() {
+  document.querySelectorAll('[data-panel]').forEach(button => {
+    const active=button.dataset.panel===state.panel;
+    button.setAttribute('aria-pressed',active);
+    $(button.getAttribute('aria-controls')).hidden=!active;
+  });
+  document.querySelectorAll('[data-view]').forEach(button => button.setAttribute('aria-pressed',button.dataset.view===state.view));
+  const current=getVehicle();
+  const alert=selectedAlert();
+  const detected=state.alerts.filter(item => item.detected);
+  const reading=detected.find(item => item.id===state.selectedAlert) || detected.at(-1);
+  const alertItem=item => ({id:item.id,label:item.id+' · '+item.type});
+  const fleetItems=state.vehicles.map(vehicle => ({id:vehicle.id,label:vehicle.id}));
+  refreshSelect('vehicle-select',fleetItems,current.id,'Sin vehículos');
+  refreshSelect('detection-select',detected.slice().reverse().map(alertItem),reading?.id,'Sin detecciones');
+  refreshSelect('alert-select',state.alerts.slice().reverse().map(alertItem),alert?.id,'Sin alertas');
+  setText('evidence',reading ? describeEvidence(reading) : 'Aún no hay detecciones.');
+  setText('alert-detail',alert ? describeEvidence(alert)+' Estado · '+alert.status+'.' : 'Aún no hay alertas.');
+  $('ack').disabled=!alert || alert.status!=='Pendiente';
+  $('dispatch').disabled=!alert || alert.type!=='Accidente' || alert.status!=='Confirmada';
+  $('resolve').disabled=!alert || !['Confirmada','En atención'].includes(alert.status);
+  $('drive').disabled=current.mode==='manual' || current.stoppedByIncident;
+  $('auto-drive').disabled=current.mode==='auto' || current.stoppedByIncident;
+  document.querySelectorAll('[data-key]').forEach(button => button.disabled=current.mode!=='manual' || state.paused);
+  setText('world-revision','Sector de Madrid · Revisión '+state.map.revision);
+  setText('scenario-note',SCENARIOS[state.scenario].note);
+  setText('catastro-status','Revisión '+state.map.revision+' publicada.');
+  setText('toggle-signal',state.signal.active ? 'Desactivar' : 'Activar');
+  setText('toggle-visibility',state.signal.visible ? 'Ocultar' : 'Mostrar');
+  $('toggle-signal').disabled=!state.signal.visible;
+  ['force-ew','force-ns','force-stop','set-auto','green-ew','green-ns'].forEach(id => $(id).disabled=!state.signal.active);
+  setText('closure-status',state.closed ? 'Tramo este cerrado · ruta alternativa habilitada' : 'Tramo este habilitado');
+  setText('toggle-closure',state.closed ? 'Reabrir tramo este' : 'Cerrar tramo este');
+  setText('pause',state.paused ? 'Reanudar' : 'Pausar');
+  renderTelemetry();
+  draw();
+}
+
+function syncInputs() {
+  $('scenario').value=state.scenario;
+  $('road-name').value=state.map.name;
+  $('road-name').setCustomValidity('');
+  $('speed-limit').value=String(state.map.limit);
+  $('park-draft').checked=state.map.park;
+  $('green-ew').value=state.signal.greenEW;
+  $('green-ns').value=state.signal.greenNS;
+  $('sensor').checked=state.sensor.active;
+  $('coverage').value=String(state.sensor.radius);
+  $('zone').checked=state.sensor.zone;
+}
+
+function selectPanel(panel) {
+  clearControls();
+  state.panel=panel;
+  render();
+}
+
+function setAlertStatus(status) {
+  const alert=selectedAlert();
+  if (!alert) return;
+  alert.status=status;
+  if (status==='Resuelta' && alert.type==='Accidente') {
+    for (const vehicle of state.vehicles.filter(car => alert.plates.includes(car.id))) {
+      const pending=state.alerts.some(other => other!==alert && other.type==='Accidente' &&
+        other.status!=='Resuelta' && other.plates.includes(vehicle.id));
+      if (!pending) restoreAuto(vehicle);
+    }
+  }
+  const messages={Confirmada:'Confirmó la alerta', 'En atención':'Coordinó apoyo para el incidente', Resuelta:'Resolvió el caso'};
+  announce('Centro de Control '+messages[status].toLowerCase()+' '+alert.id+'.');
+}
+
+$('start-scenario').addEventListener('click',() => loadScenario($('scenario').value));
+$('reset').addEventListener('click',() => loadScenario('libre',false));
+$('pause').addEventListener('click',() => {
+  state.paused=!state.paused;
+  clearControls();
+  announce(state.paused ? 'Simulación en pausa.' : 'Simulación reanudada.');
+});
+document.querySelectorAll('[data-panel]').forEach(button => button.addEventListener('click',() => selectPanel(button.dataset.panel)));
+document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click',() => {
+  state.view=button.dataset.view;
+  render();
+}));
+
+$('road-name').addEventListener('input',() => $('road-name').setCustomValidity(''));
+$('map-form').addEventListener('submit',event => {
+  event.preventDefault();
+  const name=$('road-name').value.trim();
+  if (!name) {
+    $('road-name').setCustomValidity('Ingresa un nombre para la vía.');
+    $('road-name').reportValidity();
+    return;
+  }
+  const limit=Number($('speed-limit').value);
+  const park=$('park-draft').checked;
+  if (name===state.map.name && limit===state.map.limit && park===state.map.park) {
+    announce('El borrador coincide con la revisión publicada.');
+    return;
+  }
+  state.map={name,limit,park,revision:state.map.revision+1};
+  $('road-name').value=name;
+  announce('Catastro publicó la revisión '+state.map.revision+'. Límite vigente '+limit+' km/h.');
+});
+
+$('cycle-form').addEventListener('submit',event => {
+  event.preventDefault();
+  state.signal.greenEW=Number($('green-ew').value);
+  state.signal.greenNS=Number($('green-ns').value);
+  commandSignal('auto','EW');
+  announce('Semáforos aplicó el nuevo ciclo automático.');
+});
+for (const [id,axis,description] of [['force-ew','EW','verde este–oeste'],['force-ns','NS','verde norte–sur'],['force-stop','stop','todo en rojo']]) {
+  $(id).addEventListener('click',() => {
+    commandSignal('manual',axis);
+    announce('Semáforos solicitó '+description+'.');
+  });
+}
+$('toggle-signal').addEventListener('click',() => {
+  state.signal.active=!state.signal.active;
+  if (state.signal.active) finishSignalChange('manual','stop');
+  announce(state.signal.active ? 'Semáforo reactivado en rojo en ambos sentidos.' : 'Semáforo desactivado.');
+});
+$('toggle-visibility').addEventListener('click',() => {
+  state.signal.visible=!state.signal.visible;
+  if (!state.signal.visible) state.signal.active=false;
+  announce(state.signal.visible ? 'Cabezal visible. Activa el semáforo para volver a usarlo.' : 'Cabezal oculto y semáforo desactivado.');
+});
+
+$('vehicle-select').addEventListener('change',event => {
+  clearControls();
+  state.selectedVehicle=event.target.value;
+  render();
+});
+$('drive').addEventListener('click',() => {
+  const vehicle=getVehicle();
+  const occupied=state.vehicles.find(car => car!==vehicle && car.mode==='manual');
+  if (occupied && !restoreAuto(occupied)) {
+    announce('No hay espacio para reincorporar '+occupied.id+'.');
+    return;
+  }
+  releaseTurn(vehicle);
+  Object.assign(vehicle,{mode:'manual',lane:null,waiting:''});
+  state.paused=false;
+  announce('Control manual de '+vehicle.id+'.');
+});
+$('auto-drive').addEventListener('click',() => {
+  const vehicle=getVehicle();
+  clearControls();
+  const restored=restoreAuto(vehicle);
+  announce(restored ? vehicle.id+' volvió a una ruta automática.' : 'No hay un carril libre para reincorporar '+vehicle.id+'.');
+});
+
+function driveFromInput(key,held,immediate) {
+  const vehicle=getVehicle();
+  if (state.paused || state.panel!=='vehiculos' || vehicle.mode!=='manual') return;
+  held.add(key);
+  if (immediate) {
+    advanceManual(vehicle,.22);
+    findCollisions();
+    renderTelemetry();
+    draw();
+  }
+}
+
+document.querySelectorAll('[data-key]').forEach(button => {
+  const key=button.dataset.key;
+  button.addEventListener('pointerdown',event => {
+    if (event.button!==0 || button.disabled) return;
+    button.setPointerCapture(event.pointerId);
+    driveFromInput(key,touchKeys,true);
+  });
+  for (const event of ['pointerup','pointercancel','lostpointercapture']) {
+    button.addEventListener(event,() => touchKeys.delete(key));
+  }
+  button.addEventListener('click',event => {
+    if (event.detail!==0) return;
+    driveFromInput(key,touchKeys,true);
+    touchKeys.delete(key);
+  });
+});
+document.addEventListener('keydown',event => {
+  const key=event.key.toLowerCase();
+  if (state.panel!=='vehiculos' || getVehicle().mode!=='manual' || state.paused || !['w','a','s','d'].includes(key) ||
+      event.ctrlKey || event.metaKey || event.altKey || event.target.closest('input,select,textarea,[contenteditable=true]')) return;
+  event.preventDefault();
+  driveFromInput(key,keyboard,!keyboard.has(key));
+});
+document.addEventListener('keyup',event => keyboard.delete(event.key.toLowerCase()));
+document.addEventListener('visibilitychange',() => { if (document.hidden) clearControls(); });
+window.addEventListener('blur',clearControls);
+
+$('sensor').addEventListener('change',event => {
+  state.sensor.active=event.target.checked;
+  announce(state.sensor.active ? 'Sensor S-01 activado.' : 'Sensor S-01 desactivado.');
+});
+$('coverage').addEventListener('change',event => {
+  state.sensor.radius=Number(event.target.value);
+  announce('Cobertura de S-01 ajustada a '+state.sensor.radius+' m.');
+});
+$('zone').addEventListener('change',event => {
+  state.sensor.zone=event.target.checked;
+  announce(state.sensor.zone ? 'Vigilancia activó la zona Z-01.' : 'Vigilancia desactivó la zona Z-01.');
+});
+for (const id of ['detection-select','alert-select']) $(id).addEventListener('change',event => {
+  state.selectedAlert=event.target.value;
+  render();
+});
+$('toggle-closure').addEventListener('click',() => {
+  state.closed=!state.closed;
+  state.rerouted.clear();
+  announce(state.closed ? 'Centro de Control cerró el tramo este. Los vehículos recalculan la ruta.' : 'Centro de Control reabrió el tramo este.');
+});
+$('ack').addEventListener('click',() => setAlertStatus('Confirmada'));
+$('dispatch').addEventListener('click',() => setAlertStatus('En atención'));
+$('resolve').addEventListener('click',() => setAlertStatus('Resuelta'));
+
+const step=.05;
+let inView=true;
+let accumulated=0;
+let lastFrame=performance.now();
+let lastPaint=-Infinity;
+let lastTelemetry=-Infinity;
+new IntersectionObserver(entries => { inView=entries[0].isIntersecting; },{rootMargin:'48px'})
+  .observe($('demo'));
+function updateSimulation() {
+  const now=performance.now();
+  const elapsed=Math.min(.2,(now-lastFrame)/1000);
+  lastFrame=now;
+  if (!state.paused && !document.hidden && (inView || state.scenario!=='libre')) {
+    accumulated+=elapsed;
+    while (accumulated>=step) {
+      simulate(step);
+      accumulated-=step;
+    }
+    if (now-lastPaint>=32) { draw(); lastPaint=now; }
+    if (now-lastTelemetry>=150) { renderTelemetry(); lastTelemetry=now; }
+  } else accumulated=0;
+}
+loadScenario('libre',false);
+setInterval(updateSimulation,40);
+</script>
+</body>
+</html>
